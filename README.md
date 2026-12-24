@@ -1,6 +1,6 @@
 # Sixnet.Database.MySqlConnector
 
-Provides access to MySQL databases based on the Sixnet development framework
+Provides access to MySQL databases based on the Sixnet development framework.[Docs](https://six-net.github.io/Sixnet.Docs)
 
 # Reporting issues and bugs
 
