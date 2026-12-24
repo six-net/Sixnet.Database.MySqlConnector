@@ -112,7 +112,7 @@ namespace Sixnet.Database.MySqlConnector
                 {
                     throw new SixnetException("Failed to generate temporary data file");
                 }
-                dataFilePath = Path.Combine(SixnetApplication.RootPath, dataFilePath);
+                dataFilePath = Path.Combine(SixnetApp.RootPath, dataFilePath);
                 var loader = new MySqlBulkLoader(dbConnection)
                 {
                     Local = true,
@@ -184,7 +184,7 @@ namespace Sixnet.Database.MySqlConnector
                 {
                     throw new SixnetException("Failed to generate temporary data file");
                 }
-                dataFilePath = Path.Combine(SixnetApplication.RootPath, dataFilePath);
+                dataFilePath = Path.Combine(SixnetApp.RootPath, dataFilePath);
                 var loader = new MySqlBulkLoader(dbConnection)
                 {
                     Local = true,

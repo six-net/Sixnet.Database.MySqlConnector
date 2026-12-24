@@ -215,14 +215,14 @@ namespace Sixnet.Database.MySqlConnector
                 }
             }
 
-            SixnetDirectThrower.ThrowNotSupportIf(autoIncrementField != null && splitField != null, $"Not support auto increment field for split table:{entityType.Name}");
+            SixnetThrower.ThrowNotSupportIf(autoIncrementField != null && splitField != null, $"Not support auto increment field for split table:{entityType.Name}");
 
             if (splitField != null)
             {
                 dataCommandExecutionContext.SetSplitValues(new List<dynamic>(1) { splitValue });
             }
             var tableNames = dataCommandExecutionContext.GetTableNames();
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
             var statementBuilder = new StringBuilder();
             var incrScripts = new List<string>();
             foreach (var tableName in tableNames)
@@ -276,7 +276,7 @@ namespace Sixnet.Database.MySqlConnector
             var entityType = dataCommandExecutionContext.Command.GetEntityType();
 
             var tableNames = dataCommandExecutionContext.GetTableNames(command);
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
 
             var tablePetName = command.Queryable == null ? context.GetNewTablePetName() : context.GetDefaultTablePetName(command.Queryable);
             var newValues = command.FieldsAssignment.NewValues;
@@ -287,7 +287,7 @@ namespace Sixnet.Database.MySqlConnector
                 var propertyName = newValueItem.Key;
                 var updateField = SixnetDataManager.GetField(dataCommandExecutionContext.Server.DatabaseType, command.GetEntityType(), SixnetDataField.Create(propertyName)) as SixnetDataField;
 
-                SixnetDirectThrower.ThrowSixnetExceptionIf(updateField == null, $"Not found field:{propertyName}");
+                SixnetThrower.ThrowSixnetExceptionIf(updateField == null, $"Not found field:{propertyName}");
 
                 var fieldFormattedName = FormatAndWrapObjectName(updateField.GetFieldName(DatabaseType), SixnetDatabaseObjectType.Column);
                 var newValueExpression = FormatUpdateValueField(context, command, newValue);
@@ -373,7 +373,7 @@ namespace Sixnet.Database.MySqlConnector
             var tablePetName = command.Queryable == null ? context.GetNewTablePetName() : context.GetDefaultTablePetName(command.Queryable);
             var entityType = dataCommandExecutionContext.Command.GetEntityType();
             var tableNames = dataCommandExecutionContext.GetTableNames(command);
-            SixnetDirectThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
+            SixnetThrower.ThrowInvalidOperationIf(tableNames.IsNullOrEmpty(), $"Get table name failed for {entityType.Name}");
 
             // parameters
             var parameters = ConvertParameter(command.ScriptParameters) ?? new SixnetDataCommandParameters();
@@ -1002,7 +1002,7 @@ AND ROUTINE_TYPE = 'PROCEDURE';
         /// <returns></returns>
         protected override string GetSqlDataType(SixnetDataField field, SixnetMigrationInfo options)
         {
-            SixnetDirectThrower.ThrowArgNullIf(field == null, nameof(field));
+            SixnetThrower.ThrowArgNullIf(field == null, nameof(field));
             var dbTypeName = "";
             if (!string.IsNullOrWhiteSpace(field.DbType))
             {
@@ -1112,7 +1112,7 @@ AND ROUTINE_TYPE = 'PROCEDURE';
         /// <returns></returns>
         protected override string GetFieldIdentity(SixnetDataField field, SixnetMigrationInfo options)
         {
-            SixnetDirectThrower.ThrowArgNullIf(field == null, nameof(field));
+            SixnetThrower.ThrowArgNullIf(field == null, nameof(field));
             if (!field.InRole(SixnetFieldRole.Increment))
             {
                 return string.Empty;

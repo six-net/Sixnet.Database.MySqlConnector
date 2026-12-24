@@ -105,7 +105,7 @@ namespace Sixnet.Database.MySqlConnector
             {
                 return $"REPLACE({formatedFieldName}, '{tupeTwoParameter.Item1}', '{tupeTwoParameter.Item2}')";
             }
-            SixnetDirectThrower.ThrowAppException(true, $"Error field formatter: {formatedFieldName}");
+            SixnetThrower.ThrowSixnetExceptionIf(true, $"Error field formatter: {formatedFieldName}");
             return string.Empty;
         }
         #endregion
